@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Hisoblovchi</title>
+<style>
+:root{--bg:#0F1115;--card:#181B22;--line:#272B35;--tx:#E8EAF0;--mut:#8A90A0;--ac:#4D8DFF;--ok:#3DD68C}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,Roboto,sans-serif}
+body{display:flex;flex-direction:column}
+header{padding:10px 12px 0;display:flex;gap:8px;align-items:center}
+header h1{font-size:17px;margin:0;flex:1}
+.btn{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px}
+.btn.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.tabs{display:flex;gap:6px;padding:10px 12px;overflow-x:auto}
+.tab{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:20px;padding:7px 16px;font-size:14px}
+.tab.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.wrap{flex:1;overflow:auto;padding:0 8px 8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{position:sticky;top:0;background:#20242D;color:var(--mut);font-weight:600;text-align:left;padding:8px 6px;z-index:2;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:6px;vertical-align:middle}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.name{min-width:150px}
+td.num{color:var(--mut);width:28px}
+input{width:72px;background:#0B0D11;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px 6px;font-size:15px;text-align:right}
+input:focus{outline:none;border-color:var(--ac)}
+.f{display:none;font-size:10px;color:var(--ac);font-family:monospace}
+body.showf .f{display:block}
+tr.tot td{font-weight:700;background:#20242D;border-bottom:none}
+footer{background:var(--card);border-top:1px solid var(--line);padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+footer span{color:var(--mut);font-size:13px}
+footer b{font-size:22px;color:var(--ok);font-variant-numeric:tabular-nums}
+</style></head><body>
+<header><h1>Hisoblovchi</h1><button class="btn" id="bf">ƒx Formulalar</button><button class="btn" id="bc">Tozalash</button></header>
+<div class="tabs" id="tabs"></div>
+<div class="wrap"><table id="t"></table></div>
+<footer><span id="fl">JAMI</span><b id="ft">0</b></footer>
+<script>
+var SHEETS=[{"name": "0", "cols": 5, "rows": [["№", "MAXSULOT", "NARXI", "SONI", "JAMI"], [1, "VESHILKA KUZLI 321-1 200 DONA", 0.5, null, "=C2*D2"], [2, "VESHILKA KUZLI 321-2 100 DONA", 1, null, "=C3*D3"], [3, "VESHILKA KUZLI 321-3 100 DONA", 1.5, null, "=C4*D4"], [4, "VESHILKA KUZLI 321-4 100 DONA", 2, null, "=C5*D5"], [5, "VESHILKA KUZLI 321-5 100 DONA", 2.5, null, "=C6*D6"], [6, "VESHILKA KUZLI 321-6  100 DONA", 3, null, "=C7*D7"], [7, "ARISTON KREPLENIY 200PCS", 0.3, null, "=C8*D8"], [8, "FILTR KUMIR     -UDF-  GL-X4  25pcs", 0.8, null, "=C9*D9"], [9, "FIRMER DUSH SHLANG ALOXIDA YLN 8148-150 SM  40 PCS", 2.5, null, "=C10*D10"], [10, "FIRMER DUSH SHLANG ALOXIDA YLN 8166-150 SM  40 PCS", 3, null, "=C11*D11"], [11, "KANTROLKA FAUCET 15/15 --KAROBKADA 100 DONA--", 1.3, null, "=C12*D12"], [12, "KANTROLKA FAUCET 15/20 --KAROBKADA 100 DONA--", 1.5, null, "=C13*D13"], [13, "MOYKA FULL NERJ XROM 7546 SS  1PCS", 65, null, "=C14*D14"], [14, "MOYKA FULL QORA 7546 BLACK  1PCS", 65, null, "=C15*D15"], [15, "MOYKA FULL TILLA 7546 GOLD  1PCS", 70, null, "=C16*D16"], [16, "RAKVINA KREPLENIY 200PCS", 0.3, null, "=C17*D17"], [17, "SMESITEL STOYKA DX-008 10PCS", 45, null, "=C18*D18"], [18, "VESHILKA PADSTAVKA 897 NIKL 10pcs", 17.5, null, "=C19*D19"], [19, "VESHILKA PADSTAVKA YG-896 BLACK  QORA --KAROBKADA 10 DONA--", 15, null, "=C20*D20"], [20, "VESHILKA PADSTAVKA YG-896 GOLD  TILLA --KAROBKADA 10 DONA--", 18, null, "=C21*D21"], [21, "VESHILKA PADSTAVKA YG-896 GREY  MOKRIY --KAROBKADA 10 DONA--", 15, null, "=C22*D22"], [22, "VESHILKA PADSTAVKA YG-896 --KAROBKADA 10 DONA--", 13.5, null, "=C23*D23"], [23, "VESHILKA PADSTAVKA YG-897 10pcs  BLACK  QORA", 17.5, null, "=C24*D24"], [24, "VESHILKA PADSTAVKA YG-897 10pcs  GOLD  TILLA", 20, null, "=C25*D25"], [25, "VESHILKA PADSTAVKA YG-897 10pcs  GREY  MOKRIY", 17.5, null, "=C26*D26"], [26, "JIDKIY MILA NIKL ZY-T-CP --KAROBKADA 50 DONA--", 2.5, null, "=C27*D27"], [27, "JIDKIY MILA OQ ZY-T-W 50pcs", 2, null, "=C28*D28"], [28, "JIDKIY MILA QORA ZY-T-H --KAROBKADA 50 DONA--", 2.2, null, "=C29*D29"], [29, "JIDKIY MILA TILLA ZY-T   50 PCS", 2.9, null, "=C30*D30"], [30, "JIDKIY MILA MOKRIY ZY-T   50 PCS", 2, null, "=C31*D31"], [31, "JIDKIY MILA NIKL ZY-G01 --KAROBKADA 50 DONA--", 2.4, null, "=C32*D32"], [32, "JIDKIY MILA QORA ZY-G-H --KAROBKADA 50 DONA--", 2.25, null, "=C33*D33"], [33, "JIDKIY MILA 1309 SENSOR 30pcs", 7.7, null, "=C34*D34"], [34, "NOVA 1209 TIR-TIR SIFON 100 PCS", 0.9, null, "=C35*D35"], [35, "NOVA 1263 SIFON UZUN 50pcs", 1.2, null, "=C36*D36"], [36, "NOVA VANNA SIFON 1521   25pcs", 2.35, null, "=C37*D37"], [37, "NOVA UNITAZ GOFRA 7013 KALTA  30pcs", 1.9, null, "=C38*D38"], [38, "NOVA BACHOK LUNA 4025 UNIVERSAL  5PCS", 10, null, "=C39*D39"], [null, null, null, null, "=SUM(E2:E39)"]], "fmt": ["General", "General", "General", "General", "General"], "fmtTotal": ["General", "General", "General", "General", "0.000"]}, {"name": "5", "cols": 7, "rows": [["№", "MAXSULOT", "NARXI", "SONI", "JAMI", "SKIDKA", "JAMI"], [1, "VESHILKA KUZLI 321-1 200 DONA", 0.5, null, "=C2*D2", -0.05, "=E2*0.95"], [2, "VESHILKA KUZLI 321-2 100 DONA", 1, null, "=C3*D3", -0.05, "=E3*0.95"], [3, "VESHILKA KUZLI 321-3 100 DONA", 1.5, null, "=C4*D4", -0.05, "=E4*0.95"], [4, "VESHILKA KUZLI 321-4 100 DONA", 2, null, "=C5*D5", -0.05, "=E5*0.95"], [5, "VESHILKA KUZLI 321-5 100 DONA", 2.5, null, "=C6*D6", -0.05, "=E6*0.95"], [6, "VESHILKA KUZLI 321-6  100 DONA", 3, null, "=C7*D7", -0.05, "=E7*0.95"], [7, "ARISTON KREPLENIY 200PCS", 0.3, null, "=C8*D8", -0.05, "=E8*0.95"], [8, "FILTR KUMIR     -UDF-  GL-X4  25pcs", 0.8, null, "=C9*D9", -0.05, "=E9*0.95"], [9, "FIRMER DUSH SHLANG ALOXIDA YLN 8148-150 SM  40 PCS", 2.5, null, "=C10*D10", -0.05, "=E10*0.95"], [10, "FIRMER DUSH SHLANG ALOXIDA YLN 8166-150 SM  40 PCS", 3, null, "=C11*D11", -0.05, "=E11*0.95"], [11, "KANTROLKA FAUCET 15/15 --KAROBKADA 100 DONA--", 1.3, null, "=C12*D12", -0.05, "=E12*0.95"], [12, "KANTROLKA FAUCET 15/20 --KAROBKADA 100 DONA--", 1.5, null, "=C13*D13", -0.05, "=E13*0.95"], [13, "MOYKA FULL NERJ XROM 7546 SS  1PCS", 65, null, "=C14*D14", -0.05, "=E14*0.95"], [14, "MOYKA FULL QORA 7546 BLACK  1PCS", 65, null, "=C15*D15", -0.05, "=E15*0.95"], [15, "MOYKA FULL TILLA 7546 GOLD  1PCS", 70, null, "=C16*D16", -0.05, "=E16*0.95"], [16, "RAKVINA KREPLENIY 200PCS", 0.3, null, "=C17*D17", -0.05, "=E17*0.95"], [17, "SMESITEL STOYKA DX-008 10PCS", 45, null, "=C18*D18", -0.05, "=E18*0.95"], [18, "VESHILKA PADSTAVKA 897 NIKL 10pcs", 17.5, null, "=C19*D19", -0.05, "=E19*0.95"], [19, "VESHILKA PADSTAVKA YG-896 BLACK  QORA --KAROBKADA 10 DONA--", 15, null, "=C20*D20", -0.05, "=E20*0.95"], [20, "VESHILKA PADSTAVKA YG-896 GOLD  TILLA --KAROBKADA 10 DONA--", 18, null, "=C21*D21", -0.05, "=E21*0.95"], [21, "VESHILKA PADSTAVKA YG-896 GREY  MOKRIY --KAROBKADA 10 DONA--", 15, null, "=C22*D22", -0.05, "=E22*0.95"], [22, "VESHILKA PADSTAVKA YG-896 --KAROBKADA 10 DONA--", 13.5, null, "=C23*D23", -0.05, "=E23*0.95"], [23, "VESHILKA PADSTAVKA YG-897 10pcs  BLACK  QORA", 17.5, null, "=C24*D24", -0.05, "=E24*0.95"], [24, "VESHILKA PADSTAVKA YG-897 10pcs  GOLD  TILLA", 20, null, "=C25*D25", -0.05, "=E25*0.95"], [25, "VESHILKA PADSTAVKA YG-897 10pcs  GREY  MOKRIY", 17.5, null, "=C26*D26", -0.05, "=E26*0.95"], [26, "JIDKIY MILA NIKL ZY-T-CP --KAROBKADA 50 DONA--", 2.5, null, "=C27*D27", -0.05, "=E27*0.95"], [27, "JIDKIY MILA OQ ZY-T-W 50pcs", 2, null, "=C28*D28", -0.05, "=E28*0.95"], [28, "JIDKIY MILA QORA ZY-T-H --KAROBKADA 50 DONA--", 2.2, null, "=C29*D29", -0.05, "=E29*0.95"], [29, "JIDKIY MILA TILLA ZY-T   50 PCS", 2.9, null, "=C30*D30", -0.05, "=E30*0.95"], [30, "JIDKIY MILA MOKRIY ZY-T   50 PCS", 2, null, "=C31*D31", -0.05, "=E31*0.95"], [31, "JIDKIY MILA NIKL ZY-G01 --KAROBKADA 50 DONA--", 2.4, null, "=C32*D32", -0.05, "=E32*0.95"], [32, "JIDKIY MILA QORA ZY-G-H --KAROBKADA 50 DONA--", 2.25, null, "=C33*D33", -0.05, "=E33*0.95"], [33, "JIDKIY MILA 1309 SENSOR 30pcs", 7.7, null, "=C34*D34", -0.05, "=E34*0.95"], [34, "NOVA 1209 TIR-TIR SIFON 100 PCS", 0.9, null, "=C35*D35", -0.05, "=E35*0.95"], [35, "NOVA 1263 SIFON UZUN 50pcs", 1.2, null, "=C36*D36", -0.05, "=E36*0.95"], [36, "NOVA VANNA SIFON 1521   25pcs", 2.35, null, "=C37*D37", -0.05, "=E37*0.95"], [37, "NOVA UNITAZ GOFRA 7013 KALTA  30pcs", 1.9, null, "=C38*D38", -0.05, "=E38*0.95"], [38, "NOVA BACHOK LUNA 4025 UNIVERSAL  5PCS", 10, null, "=C39*D39", -0.05, "=E39*0.95"], [null, null, null, null, null, null, "=SUM(G2:G39)"]], "fmt": ["General", "General", "General", "General", "General", "0%", "General"], "fmtTotal": ["General", "General", "General", "General", "General", "General", "0.0000"]}, {"name": "5-7", "cols": 7, "rows": [["№", "MAXSULOT", "NARXI", "SONI", "JAMI", "SKIDKA", "JAMI"], [1, "VESHILKA KUZLI 321-1 200 DONA", 0.5, null, "=C2*D2", -0.05, "=E2*0.95"], [2, "VESHILKA KUZLI 321-2 100 DONA", 1, null, "=C3*D3", -0.05, "=E3*0.95"], [3, "VESHILKA KUZLI 321-3 100 DONA", 1.5, null, "=C4*D4", -0.05, "=E4*0.95"], [4, "VESHILKA KUZLI 321-4 100 DONA", 2, null, "=C5*D5", -0.05, "=E5*0.95"], [5, "VESHILKA KUZLI 321-5 100 DONA", 2.5, null, "=C6*D6", -0.05, "=E6*0.95"], [6, "VESHILKA KUZLI 321-6  100 DONA", 3, null, "=C7*D7", -0.05, "=E7*0.95"], [7, "ARISTON KREPLENIY 200PCS", 0.3, null, "=C8*D8", -0.05, "=E8*0.95"], [8, "FILTR KUMIR     -UDF-  GL-X4  25pcs", 0.8, null, "=C9*D9", -0.05, "=E9*0.95"], [9, "FIRMER DUSH SHLANG ALOXIDA YLN 8148-150 SM  40 PCS", 2.5, null, "=C10*D10", -0.05, "=E10*0.95"], [10, "FIRMER DUSH SHLANG ALOXIDA YLN 8166-150 SM  40 PCS", 3, null, "=C11*D11", -0.05, "=E11*0.95"], [11, "KANTROLKA FAUCET 15/15 --KAROBKADA 100 DONA--", 1.3, null, "=C12*D12", -0.05, "=E12*0.95"], [12, "KANTROLKA FAUCET 15/20 --KAROBKADA 100 DONA--", 1.5, null, "=C13*D13", -0.05, "=E13*0.95"], [13, "MOYKA FULL NERJ XROM 7546 SS  1PCS", 65, null, "=C14*D14", -0.05, "=E14*0.95"], [14, "MOYKA FULL QORA 7546 BLACK  1PCS", 65, null, "=C15*D15", -0.05, "=E15*0.95"], [15, "MOYKA FULL TILLA 7546 GOLD  1PCS", 70, null, "=C16*D16", -0.05, "=E16*0.95"], [16, "RAKVINA KREPLENIY 200PCS", 0.3, null, "=C17*D17", -0.05, "=E17*0.95"], [17, "SMESITEL STOYKA DX-008 10PCS", 45, null, "=C18*D18", -0.05, "=E18*0.95"], [18, "VESHILKA PADSTAVKA 897 NIKL 10pcs", 17.5, null, "=C19*D19", -0.05, "=E19*0.95"], [19, "VESHILKA PADSTAVKA YG-896 BLACK  QORA --KAROBKADA 10 DONA--", 15, null, "=C20*D20", -0.05, "=E20*0.95"], [20, "VESHILKA PADSTAVKA YG-896 GOLD  TILLA --KAROBKADA 10 DONA--", 18, null, "=C21*D21", -0.05, "=E21*0.95"], [21, "VESHILKA PADSTAVKA YG-896 GREY  MOKRIY --KAROBKADA 10 DONA--", 15, null, "=C22*D22", -0.05, "=E22*0.95"], [22, "VESHILKA PADSTAVKA YG-896 --KAROBKADA 10 DONA--", 13.5, null, "=C23*D23", -0.05, "=E23*0.95"], [23, "VESHILKA PADSTAVKA YG-897 10pcs  BLACK  QORA", 17.5, null, "=C24*D24", -0.05, "=E24*0.95"], [24, "VESHILKA PADSTAVKA YG-897 10pcs  GOLD  TILLA", 20, null, "=C25*D25", -0.05, "=E25*0.95"], [25, "VESHILKA PADSTAVKA YG-897 10pcs  GREY  MOKRIY", 17.5, null, "=C26*D26", -0.05, "=E26*0.95"], [26, "JIDKIY MILA NIKL ZY-T-CP --KAROBKADA 50 DONA--", 2.5, null, "=C27*D27", -0.05, "=E27*0.95"], [27, "JIDKIY MILA OQ ZY-T-W 50pcs", 2, null, "=C28*D28", -0.05, "=E28*0.95"], [28, "JIDKIY MILA QORA ZY-T-H --KAROBKADA 50 DONA--", 2.2, null, "=C29*D29", -0.05, "=E29*0.95"], [29, "JIDKIY MILA TILLA ZY-T   50 PCS", 2.9, null, "=C30*D30", -0.05, "=E30*0.95"], [30, "JIDKIY MILA MOKRIY ZY-T   50 PCS", 2, null, "=C31*D31", -0.05, "=E31*0.95"], [31, "JIDKIY MILA NIKL ZY-G01 --KAROBKADA 50 DONA--", 2.4, null, "=C32*D32", -0.05, "=E32*0.95"], [32, "JIDKIY MILA QORA ZY-G-H --KAROBKADA 50 DONA--", 2.25, null, "=C33*D33", -0.05, "=E33*0.95"], [33, "JIDKIY MILA 1309 SENSOR 30pcs", 7.7, null, "=C34*D34", -0.05, "=E34*0.95"], [34, "NOVA 1209 TIR-TIR SIFON 100 PCS", 0.9, null, "=C35*D35", -0.07, "=E35*0.93"], [35, "NOVA 1263 SIFON UZUN 50pcs", 1.2, null, "=C36*D36", -0.07, "=E36*0.93"], [36, "NOVA VANNA SIFON 1521   25pcs", 2.35, null, "=C37*D37", -0.07, "=E37*0.93"], [37, "NOVA UNITAZ GOFRA 7013 KALTA  30pcs", 1.9, null, "=C38*D38", -0.07, "=E38*0.93"], [38, "NOVA BACHOK LUNA 4025 UNIVERSAL  5PCS", 10, null, "=C39*D39", -0.07, "=E39*0.93"], [null, null, null, null, null, null, "=SUM(G2:G39)"]], "fmt": ["General", "General", "General", "General", "General", "0%", "General"], "fmtTotal": ["General", "General", "General", "General", "General", "General", "0.0000"]}];
+var KEY="hisob_v1",cur=0,store={};
+try{store=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){store={}}
+window.saveNow=function(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+function colL(i){return String.fromCharCode(65+i)}
+function isF(v){return typeof v==="string"&&v.charAt(0)==="="}
+function fmt(v,f){
+  if(v===null||v===undefined||v==="")return "";
+  if(typeof v!=="number")return String(v);
+  if(f&&f.indexOf("%")>=0)return Math.round(v*100)+"%";
+  var m=f&&/^0\.(0+)$/.exec(f), d=m?m[1].length:null, s;
+  if(d!==null)s=v.toFixed(d); else s=String(parseFloat(v.toFixed(6)));
+  var p=s.split("."); p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");
+  return p.join(".");
+}
+// ---- Excel formula engine (=C2*D2, =E2*0.95, =SUM(E2:E39)) ----
+function evalSheet(sh){
+  var sv=store[sh.name]||{}, memo={}, busy={};
+  function raw(a){
+    var m=/^([A-Z]+)(\d+)$/.exec(a), c=m[1].charCodeAt(0)-65, r=+m[2]-1;
+    return (sh.rows[r]||[])[c];
+  }
+  function val(a){
+    if(a in memo)return memo[a];
+    if(busy[a])return 0; busy[a]=1;
+    var x=raw(a), out;
+    if(isF(x))out=run(x.slice(1));
+    else if(x===null||x===undefined){var u=sv[a];out=(u===undefined||u==="")?0:u;}
+    else out=x;
+    busy[a]=0; memo[a]=(typeof out==="number")?out:(parseFloat(out)||0);
+    return memo[a];
+  }
+  function range(a,b){
+    var A=/^([A-Z]+)(\d+)$/.exec(a),B=/^([A-Z]+)(\d+)$/.exec(b),res=[];
+    for(var c=A[1].charCodeAt(0);c<=B[1].charCodeAt(0);c++)
+      for(var r=+A[2];r<=+B[2];r++)res.push(val(String.fromCharCode(c)+r));
+    return res;
+  }
+  function run(f){
+    var js=f.replace(/\$/g,"")
+      .replace(/(SUM|AVERAGE|MIN|MAX)\(([A-Z]+\d+):([A-Z]+\d+)\)/g,function(_,fn,a,b){return fn+'(range("'+a+'","'+b+'"))'})
+      .replace(/\b([A-Z]{1,2}\d+)\b(?!["'])/g,function(m){return 'val("'+m+'")'})
+      .replace(/(\d)%/g,"($1/100)");
+    var SUM=function(a){return a.reduce(function(s,x){return s+x},0)};
+    var AVERAGE=function(a){return SUM(a)/(a.length||1)};
+    var MIN=function(a){return Math.min.apply(null,a)},MAX=function(a){return Math.max.apply(null,a)};
+    try{return Function("val","range","SUM","AVERAGE","MIN","MAX","return ("+js+")")(val,range,SUM,AVERAGE,MIN,MAX)}catch(e){return 0}
+  }
+  return {val:val,raw:raw,run:run};
+}
+function build(){
+  var sh=SHEETS[cur],t=document.getElementById("t"),h="<tr>";
+  sh.rows[0].forEach(function(x){h+="<th>"+x+"</th>"});h+="</tr>";
+  for(var r=1;r<sh.rows.length;r++){
+    var row=sh.rows[r],last=(r===sh.rows.length-1),isTot=last&&row.every(function(x){return x===null||isF(x)});
+    h+=isTot?'<tr class="tot">':"<tr>";
+    for(var c=0;c<sh.cols;c++){
+      var a=colL(c)+(r+1),x=row[c],cl=(c===1)?"name":(c===0?"num":"n");
+      if(isF(x))h+='<td class="n"><span id="c_'+a+'"></span><span class="f">'+x+'</span></td>';
+      else if(x===null||x===undefined){
+        if(isTot)h+="<td></td>";
+        else h+='<td class="n"><input inputmode="decimal" data-a="'+a+'" placeholder="0"></td>';
+      }else h+='<td class="'+cl+'">'+(typeof x==="number"?fmt(x,sh.fmt[c]):x)+"</td>";
+    }
+    h+="</tr>";
+  }
+  t.innerHTML=h;
+  var sv=store[sh.name]||{};
+  [].forEach.call(t.querySelectorAll("input"),function(i){
+    var v=sv[i.dataset.a];if(v!==undefined)i.value=v;
+    i.oninput=function(){
+      var s=store[sh.name]=store[sh.name]||{},n=parseFloat(i.value.replace(",","."));
+      if(i.value.trim()===""||isNaN(n))delete s[i.dataset.a];else s[i.dataset.a]=n;
+      window.saveNow();calc();
+    };
+  });
+  calc();
+}
+function calc(){
+  var sh=SHEETS[cur],E=evalSheet(sh),lastR=sh.rows.length;
+  for(var r=2;r<=lastR;r++)for(var c=0;c<sh.cols;c++){
+    var a=colL(c)+r,x=E.raw(a);
+    if(isF(x)){
+      var el=document.getElementById("c_"+a);
+      if(el)el.textContent=fmt(E.val(a),r===lastR?sh.fmtTotal[c]:sh.fmt[c]);
+    }
+  }
+  for(var c=sh.cols-1;c>=0;c--){var x=sh.rows[lastR-1][c];
+    if(isF(x)){document.getElementById("ft").textContent=fmt(E.val(colL(c)+lastR),sh.fmtTotal[c]);break}}
+}
+function tabs(){
+  var d=document.getElementById("tabs");d.innerHTML="";
+  SHEETS.forEach(function(s,i){
+    var b=document.createElement("button");b.className="tab"+(i===cur?" on":"");
+    b.textContent=s.name==="0"?"0%":(s.name==="5"?"5%":s.name);
+    b.onclick=function(){cur=i;tabs();build();document.querySelector(".wrap").scrollTop=0};
+    d.appendChild(b);
+  });
+}
+document.getElementById("bf").onclick=function(){this.classList.toggle("on");document.body.classList.toggle("showf")};
+document.getElementById("bc").onclick=function(){
+  if(confirm("Shu varaqdagi barcha SONI qiymatlari tozalansinmi?")){delete store[SHEETS[cur].name];window.saveNow();build()}
+};
+tabs();build();
+</script></body></html>
